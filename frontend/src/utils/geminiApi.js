@@ -1,0 +1,57 @@
+/**
+ * geminiApi.js - Client-side wrapper for the backend Gemini proxy
+ * Makes POST requests to /api/chat with the user's API key in the header
+ */
+
+const API_BASE = '/api';
+
+/**
+ * Send a message through the Gemini API via our backend proxy
+ * @param {string} apiKey - Gemini API key from localStorage
+ * @param {Array<{role: 'user'|'model', content: string}>} history - Conversation history
+ * @param {string} message - New user message
+ * @param {string} [model='gemini-1.5-flash'] - Gemini model to use
+ * @returns {Promise<{text: string}>}
+ * @throws {Error} with .code property: QUOTA_EXCEEDED | INVALID_API_KEY | API_ERROR | MISSING_API_KEY
+ */
+export const sendMessage = async (apiKey, history, message, model = 'gemini-3-flash-preview') => {
+  const response = await fetch(`${API_BASE}/chat`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+    },
+    body: JSON.stringify({ message, history, model }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    const err = new Error(data.message || 'Failed to get response');
+    err.code = data.error || 'API_ERROR';
+    if (data.retryAfter) err.retryAfter = data.retryAfter; // pass countdown to context
+    throw err;
+  }
+
+  return { text: data.message };
+};
+
+/**
+ * Validate a Gemini API key via the backend
+ * @param {string} apiKey
+ * @returns {Promise<{valid: boolean, warning?: string, error?: string}>}
+ */
+export const validateApiKey = async (apiKey) => {
+  try {
+    const response = await fetch(`${API_BASE}/validate`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+      },
+    });
+    return await response.json();
+  } catch {
+    return { valid: false, error: 'Network error. Please check your connection.' };
+  }
+};
