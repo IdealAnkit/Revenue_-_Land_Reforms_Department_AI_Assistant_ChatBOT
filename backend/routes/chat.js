@@ -42,7 +42,7 @@ router.post('/', async (req, res) => {
     });
   }
 
-  const { message, history = [], model = 'gemini-3-flash-preview' } = req.body;
+  const { message, history = [], model = 'gemini-2.5-flash-lite' } = req.body;
 
   if (!message || typeof message !== 'string' || message.trim() === '') {
     return res.status(400).json({ error: 'INVALID_MESSAGE', message: 'Message is required.' });

@@ -1,8 +1,7 @@
-// Validate Route — format-only validation (NO quota consumed)
-// Real API auth validation happens naturally on the first chat message.
-// Making a generateContent call just to validate wastes rate limits.
+// Validate Route — performs a live API validation
 
 const express = require('express');
+const { GoogleGenerativeAI } = require('@google/generative-ai');
 const router = express.Router();
 
 /**
@@ -10,26 +9,35 @@ const router = express.Router();
  * Headers: x-api-key: <gemini_api_key>
  * Returns: { valid: boolean, error?: string }
  *
- * Only checks the key format: Gemini/Google API keys start with 'AIza'
- * and are ~39 characters. No network call to Google is made here.
+ * Performs a lightweight live API check to ensure the key is valid and working.
  */
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   const apiKey = (req.headers['x-api-key'] || '').trim();
 
   if (!apiKey) {
     return res.status(400).json({ valid: false, error: 'No API key provided.' });
   }
 
-  // Gemini / Google API keys always start with 'AIza' and are 35+ characters
-  if (!apiKey.startsWith('AIza') || apiKey.length < 35) {
-    return res.json({
+
+
+  try {
+    // Perform a live API check
+    const genAI = new GoogleGenerativeAI(apiKey);
+    // Use gemini-2.5-flash-lite as the default model
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash-lite' });
+
+    // We send a minimal request just to test authorization
+    await model.generateContent('ping');
+
+    // If it succeeds, the key is valid and works
+    res.json({ valid: true });
+  } catch (error) {
+    console.error('API Key Validation Error:', error.message);
+    res.json({
       valid: false,
-      error: 'API key format looks invalid. Gemini keys start with "AIza" and are ~39 characters long.',
+      error: 'Invalid API key or API is unreachable. Please verify your Gemini API key.',
     });
   }
-
-  // Format is correct — accept it. Auth errors will surface on the first chat message.
-  res.json({ valid: true });
 });
 
 module.exports = router;

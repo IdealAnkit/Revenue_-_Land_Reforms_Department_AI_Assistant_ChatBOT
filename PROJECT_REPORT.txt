@@ -64,7 +64,7 @@ procedures, and receive immediate AI-generated responses.
     - CORS middleware (cross-origin request handling)
 
   AI Model:
-    - Google Gemini 3 Flash Preview (gemini-3-flash-preview)
+    - Google Gemini 2.5 Flash Lite (gemini-2.5-flash-lite)
     - Accessed via Google AI Studio API
 
   Storage:
@@ -191,7 +191,7 @@ procedures, and receive immediate AI-generated responses.
 
   Challenge 1: Gemini API Model Deprecation
     The initially targeted model (gemini-1.5-flash) was deprecated from the
-    v1beta API endpoint. Solution: Updated to gemini-3-flash-preview, which
+    v1beta API endpoint. Solution: Updated to gemini-2.5-flash-lite, which
     is the latest available model and supports advanced reasoning capabilities.
 
   Challenge 2: Free Tier Rate Limits
