@@ -3,7 +3,7 @@
  * Makes POST requests to /api/chat with the user's API key in the header
  */
 
-const API_BASE = '/api';
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
 /**
  * Send a message through the Gemini API via our backend proxy
