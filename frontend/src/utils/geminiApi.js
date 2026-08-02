@@ -10,11 +10,11 @@ const API_BASE = import.meta.env.VITE_API_URL || '/api';
  * @param {string} apiKey - Gemini API key from localStorage
  * @param {Array<{role: 'user'|'model', content: string}>} history - Conversation history
  * @param {string} message - New user message
- * @param {string} [model='gemini-2.5-flash-lite'] - Gemini model to use
+ * @param {string} [model='gemini-2.5-flash'] - Gemini model to use
  * @returns {Promise<{text: string}>}
  * @throws {Error} with .code property: QUOTA_EXCEEDED | INVALID_API_KEY | API_ERROR | MISSING_API_KEY
  */
-export const sendMessage = async (apiKey, history, message, model = 'gemini-2.5-flash-lite') => {
+export const sendMessage = async (apiKey, history, message, model = 'gemini-2.5-flash') => {
   const response = await fetch(`${API_BASE}/chat`, {
     method: 'POST',
     headers: {

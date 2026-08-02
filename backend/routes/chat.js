@@ -2,7 +2,7 @@
 // API key is passed in x-api-key header from the frontend (stored in localStorage)
 
 const express = require('express');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { GoogleGenAI } = require('@google/genai');
 const router = express.Router();
 
 /**
@@ -42,30 +42,28 @@ router.post('/', async (req, res) => {
     });
   }
 
-  const { message, history = [], model = 'gemini-2.5-flash-lite' } = req.body;
+  const { message, history = [], model = 'gemini-2.5-flash' } = req.body;
 
   if (!message || typeof message !== 'string' || message.trim() === '') {
     return res.status(400).json({ error: 'INVALID_MESSAGE', message: 'Message is required.' });
   }
 
   try {
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const genModel = genAI.getGenerativeModel({ model });
+    const client = new GoogleGenAI({ apiKey });
 
-    // Build conversation history in Gemini format
-    const chatHistory = history.map((msg) => ({
+    // Build the complete conversation in the current Gemini SDK format.
+    const contents = history.map((msg) => ({
       role: msg.role === 'user' ? 'user' : 'model',
       parts: [{ text: msg.content }],
     }));
+    contents.push({ role: 'user', parts: [{ text: message.trim() }] });
 
-    const chat = genModel.startChat({
-      history: chatHistory,
-      generationConfig: { maxOutputTokens: 8192, temperature: 0.9 },
+    const response = await client.models.generateContent({
+      model,
+      contents,
+      config: { maxOutputTokens: 8192, temperature: 0.9 },
     });
-
-    const result = await chat.sendMessage(message);
-    const response = await result.response;
-    const text = response.text();
+    const text = response.text;
 
     res.json({
       success: true,

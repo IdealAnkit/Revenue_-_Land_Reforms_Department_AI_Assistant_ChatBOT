@@ -1,8 +1,48 @@
 // Validate Route — performs a live API validation
 
 const express = require('express');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { GoogleGenAI } = require('@google/genai');
 const router = express.Router();
+
+const getErrorStatus = (error) => error.status || error.statusCode || error.response?.status;
+
+const validationError = (error) => {
+  const status = getErrorStatus(error);
+  const message = (error.message || '').toLowerCase();
+
+  if (
+    status === 401 ||
+    message.includes('api_key_invalid') ||
+    message.includes('api key not valid') ||
+    message.includes('invalid api key')
+  ) {
+    return { status: 401, error: 'This Gemini API key is invalid or has been revoked.' };
+  }
+
+  if (status === 403) {
+    return {
+      status: 403,
+      error: 'This API key is not allowed to use the Gemini API. Check its API restrictions and project permissions.',
+    };
+  }
+
+  if (status === 429 || message.includes('quota') || message.includes('resource_exhausted')) {
+    return { status: 429, error: 'Gemini accepted the key, but its quota or rate limit has been reached. Please try again later.' };
+  }
+
+  if (status === 404 || message.includes('not found') || message.includes('not supported')) {
+    return {
+      status: 502,
+      error: 'The validation model is unavailable for this API key or is not currently supported by Gemini.',
+    };
+  }
+
+  if (!status) {
+    return { status: 503, error: 'Could not reach the Gemini API. Check the backend network connection and try again.' };
+  }
+
+  return { status: 502, error: 'Gemini could not validate this key. Please try again or check the backend logs.' };
+};
 
 /**
  * POST /api/validate
@@ -22,20 +62,22 @@ router.post('/', async (req, res) => {
 
   try {
     // Perform a live API check
-    const genAI = new GoogleGenerativeAI(apiKey);
-    // Use gemini-2.5-flash-lite as the default model
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash-lite' });
-
-    // We send a minimal request just to test authorization
-    await model.generateContent('ping');
+    // Use the current Gemini SDK, matching the Python `google.genai` client.
+    const client = new GoogleGenAI({ apiKey });
+    await client.models.generateContent({
+      model: 'gemini-2.5-flash',
+      contents: 'ping',
+      config: { maxOutputTokens: 1 },
+    });
 
     // If it succeeds, the key is valid and works
     res.json({ valid: true });
   } catch (error) {
-    console.error('API Key Validation Error:', error.message);
-    res.json({
+    const details = validationError(error);
+    console.error('API Key Validation Error:', getErrorStatus(error), error.message);
+    res.status(details.status).json({
       valid: false,
-      error: 'Invalid API key or API is unreachable. Please verify your Gemini API key.',
+      error: details.error,
     });
   }
 });
