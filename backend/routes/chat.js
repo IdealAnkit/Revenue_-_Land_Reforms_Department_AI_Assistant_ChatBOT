@@ -3,6 +3,7 @@
 
 const express = require('express');
 const { GoogleGenAI } = require('@google/genai');
+const { DEFAULT_MODEL } = require('../config');
 const router = express.Router();
 
 /**
@@ -42,7 +43,7 @@ router.post('/', async (req, res) => {
     });
   }
 
-  const { message, history = [], model = 'gemini-2.5-flash' } = req.body;
+  const { message, history = [], model = DEFAULT_MODEL } = req.body;
 
   if (!message || typeof message !== 'string' || message.trim() === '') {
     return res.status(400).json({ error: 'INVALID_MESSAGE', message: 'Message is required.' });

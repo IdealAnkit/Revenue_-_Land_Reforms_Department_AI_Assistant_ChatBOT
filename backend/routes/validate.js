@@ -2,6 +2,7 @@
 
 const express = require('express');
 const { GoogleGenAI } = require('@google/genai');
+const { DEFAULT_MODEL } = require('../config');
 const router = express.Router();
 
 const getErrorStatus = (error) => error.status || error.statusCode || error.response?.status;
@@ -65,7 +66,7 @@ router.post('/', async (req, res) => {
     // Use the current Gemini SDK, matching the Python `google.genai` client.
     const client = new GoogleGenAI({ apiKey });
     await client.models.generateContent({
-      model: 'gemini-2.5-flash',
+      model: DEFAULT_MODEL,
       contents: 'ping',
       config: { maxOutputTokens: 1 },
     });
