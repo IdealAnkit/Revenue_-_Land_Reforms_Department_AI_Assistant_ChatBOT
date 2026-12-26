@@ -97,7 +97,7 @@ const Sidebar = ({ isOpen, onClose, onOpenSettings, onNewChat }) => {
           {/* Gold divider / tagline */}
           <div className="mt-3 pt-3 border-t border-accent-gold/20">
             <p className="text-xs italic" style={{ color: 'var(--text-muted)' }}>
-              🤖 AI-powered citizen assistance
+              🤖 AI help with land records
             </p>
           </div>
         </div>

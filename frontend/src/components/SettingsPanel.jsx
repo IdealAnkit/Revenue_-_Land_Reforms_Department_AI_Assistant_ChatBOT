@@ -225,7 +225,7 @@ const SettingsPanel = ({ isOpen, onClose }) => {
           {/* Info */}
           <div className="glass rounded-xl p-3 border" style={{ borderColor: 'var(--border)' }}>
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              🔒 <strong>Secure:</strong> Your API keys are stored only in your browser's local storage and never transmitted to any server except directly to Google's Gemini API.
+              🔒 <strong>Secure:</strong> Your API keys are saved only in this browser. They pass through our server to reach Gemini and are never stored there.
             </p>
           </div>
         </div>
