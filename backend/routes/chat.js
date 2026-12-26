@@ -3,7 +3,7 @@
 
 const express = require('express');
 const { GoogleGenAI } = require('@google/genai');
-const { DEFAULT_MODEL } = require('../config');
+const { DEFAULT_MODEL, SYSTEM_INSTRUCTION } = require('../config');
 const router = express.Router();
 
 /**
@@ -62,7 +62,7 @@ router.post('/', async (req, res) => {
     const response = await client.models.generateContent({
       model,
       contents,
-      config: { maxOutputTokens: 8192, temperature: 0.9 },
+      config: { systemInstruction: SYSTEM_INSTRUCTION, maxOutputTokens: 8192, temperature: 0.4 },
     });
     const text = response.text;
 

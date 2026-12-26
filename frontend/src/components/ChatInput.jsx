@@ -1,6 +1,5 @@
 /**
  * ChatInput.jsx - Auto-resizing textarea with send button
- * Branded for Dept. of Revenue and Land Reforms
  */
 import { useState, useRef, useEffect } from 'react';
 import { useChat } from '../contexts/ChatContext';
@@ -78,7 +77,7 @@ const ChatInput = ({ onNeedApiKey }) => {
       </div>
 
       <p className="text-center text-xs mt-2 opacity-40" style={{ color: 'var(--text-muted)' }}>
-        For official queries please visit your nearest Revenue Office. AI responses are informational only.
+        Demo project, not a government website. AI answers can be wrong, so check with your local revenue office.
       </p>
     </div>
   );

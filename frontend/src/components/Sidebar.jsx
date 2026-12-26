@@ -1,6 +1,5 @@
 /**
  * Sidebar.jsx - Left panel with chat history and API key quick-access
- * Branded for Department of Revenue and Land Reforms
  */
 import { useState } from 'react';
 import { useChat } from '../contexts/ChatContext';
@@ -70,20 +69,20 @@ const Sidebar = ({ isOpen, onClose, onOpenSettings, onNewChat }) => {
         }`}
         style={{ borderColor: 'var(--border)' }}
       >
-        {/* Sidebar Header — Department Branding */}
+        {/* Sidebar Header */}
         <div
           className="px-4 py-4 border-b"
           style={{ borderColor: 'var(--border)' }}
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              {/* Government Emblem */}
+              {/* Emblem */}
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-700 to-primary-900 flex items-center justify-center text-xl shadow-glow-sm border border-primary-600/30">
                 🏛️
               </div>
               <div>
-                <p className="text-xs font-bold leading-tight gradient-text">Dept. of Revenue</p>
-                <p className="text-xs leading-tight" style={{ color: 'var(--text-muted)' }}>&amp; Land Reforms</p>
+                <p className="text-xs font-bold leading-tight gradient-text">Land Records</p>
+                <p className="text-xs leading-tight" style={{ color: 'var(--text-muted)' }}>AI Assistant (demo)</p>
               </div>
             </div>
             <button
@@ -163,7 +162,7 @@ const Sidebar = ({ isOpen, onClose, onOpenSettings, onNewChat }) => {
 
           {/* Bottom badge */}
           <p className="text-center text-xs mt-3 opacity-40" style={{ color: 'var(--text-muted)' }}>
-            Government of India
+            Not a government website
           </p>
         </div>
       </aside>

@@ -34,7 +34,7 @@ const TopBar = ({ onMenuToggle, onOpenSettings, onNewChat }) => {
         ☰
       </button>
 
-      {/* Department header */}
+      {/* Header */}
       <div className="flex items-center gap-2 flex-1 min-w-0">
         {/* Emblem */}
         <div className="hidden sm:flex flex-shrink-0 items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-primary-700 to-primary-900 shadow-glow-sm text-lg">
@@ -42,7 +42,7 @@ const TopBar = ({ onMenuToggle, onOpenSettings, onNewChat }) => {
         </div>
         <div className="min-w-0">
           <h1 className="text-xs font-bold truncate leading-tight gradient-text">
-            Dept. of Revenue &amp; Land Reforms
+            Land Records AI Assistant (demo)
           </h1>
           <p className="text-xs truncate leading-tight" style={{ color: 'var(--text-muted)' }}>
             {activeSession?.title && activeSession.title !== 'New Chat'

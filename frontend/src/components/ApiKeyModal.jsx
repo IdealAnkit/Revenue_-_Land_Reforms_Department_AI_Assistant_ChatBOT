@@ -1,6 +1,5 @@
 /**
  * ApiKeyModal.jsx - First-time API key entry modal
- * Branded for Department of Revenue and Land Reforms
  */
 import { useState } from 'react';
 import { validateApiKey } from '../utils/geminiApi';
@@ -34,9 +33,9 @@ const ApiKeyModal = ({ onClose }) => {
       {/* Modal */}
       <div className="relative w-full max-w-md glass-strong rounded-2xl shadow-glow-lg animate-slide-in-up overflow-hidden">
 
-        {/* Government top-strip (tricolour accent) */}
+        {/* Top accent strip */}
         <div className="h-1.5 w-full" style={{
-          background: 'linear-gradient(90deg, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%)'
+          background: 'linear-gradient(90deg, #1d4ed8, #3b82f6)'
         }} />
 
         <div className="p-8">
@@ -50,18 +49,18 @@ const ApiKeyModal = ({ onClose }) => {
             </div>
             <p className="text-xs font-semibold tracking-widest uppercase text-center mb-1"
                style={{ color: 'var(--text-muted)' }}>
-              Government of India
+              Demo project
             </p>
             <h1 className="text-xl font-bold gradient-text text-center leading-tight">
-              Dept. of Revenue &amp; Land Reforms
+              Land Records AI Assistant
             </h1>
             <p className="text-sm font-medium text-center mt-1"
                style={{ color: '#d97706' }}>
-              AI Citizen Assistant
+              Not a government website
             </p>
             <p className="text-xs text-center mt-2 max-w-xs" style={{ color: 'var(--text-secondary)' }}>
               Enter your Google Gemini API key to access the AI assistant.
-              Your key is stored securely in your browser only.
+              Your key is saved in this browser. It passes through our server to reach Gemini and is never stored there.
             </p>
           </div>
 
@@ -74,7 +73,7 @@ const ApiKeyModal = ({ onClose }) => {
                 type="text"
                 value={label}
                 onChange={e => setLabel(e.target.value)}
-                placeholder="e.g. Official Department Key"
+                placeholder="e.g. My key"
                 className="w-full px-4 py-2.5 rounded-xl glass border text-sm outline-none focus:ring-2 focus:ring-primary-500/50 transition-all"
                 style={{ borderColor: 'var(--border)', color: 'var(--text-primary)', background: 'var(--surface)' }}
               />

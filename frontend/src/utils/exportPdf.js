@@ -26,7 +26,7 @@ export const exportChatAsPdf = async (messages, title = 'Chat Export') => {
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(20);
   doc.setFont('helvetica', 'bold');
-  doc.text('GeminiChat', margin, 15);
+  doc.text('Land Records AI Assistant (demo)', margin, 15);
   
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
@@ -123,6 +123,6 @@ export const exportChatAsPdf = async (messages, title = 'Chat Export') => {
   }
 
   // Save the PDF
-  const filename = `GeminiChat_${title.replace(/[^a-z0-9]/gi, '_')}_${Date.now()}.pdf`;
+  const filename = `LandRecordsChat_${title.replace(/[^a-z0-9]/gi, '_')}_${Date.now()}.pdf`;
   doc.save(filename);
 };

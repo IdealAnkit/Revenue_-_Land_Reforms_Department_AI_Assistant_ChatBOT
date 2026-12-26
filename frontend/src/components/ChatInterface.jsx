@@ -1,16 +1,16 @@
 /**
  * ChatInterface.jsx - Main chat area
- * Branded for Department of Revenue and Land Reforms
  */
 import { useEffect, useRef } from 'react';
 import { useChat } from '../contexts/ChatContext';
+import { useApiKey } from '../contexts/ApiKeyContext';
 import MessageBubble from './MessageBubble';
 import TypingIndicator from './TypingIndicator';
 import ChatInput from './ChatInput';
 import ApiLimitBanner from './ApiLimitBanner';
 
-/* Department-specific empty state */
-const EmptyState = () => (
+/* Shown before the first message */
+const EmptyState = ({ onAsk }) => (
   <div className="flex flex-col items-center justify-center flex-1 p-8 text-center">
     {/* Emblem */}
     <div
@@ -20,24 +20,24 @@ const EmptyState = () => (
       🏛️
     </div>
 
-    {/* Department title */}
+    {/* Title */}
     <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color: '#d97706' }}>
-      Government of India
+      Demo project
     </p>
     <h2 className="text-2xl font-bold gradient-text mb-1">
-      Revenue &amp; Land Reforms
+      Land Records AI Assistant
     </h2>
     <p className="text-sm font-medium mb-1" style={{ color: 'var(--text-secondary)' }}>
-      Department AI Assistant
+      Not a government website
     </p>
 
-    {/* Tricolour line */}
+    {/* Accent line */}
     <div className="w-32 h-0.5 rounded-full my-3" style={{
-      background: 'linear-gradient(90deg, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%)'
+      background: 'linear-gradient(90deg, #1d4ed8, #3b82f6)'
     }} />
 
     <p className="text-sm max-w-sm mb-6" style={{ color: 'var(--text-secondary)' }}>
-      Ask me about land records, property mutations, revenue matters, tenancy issues, or any department services.
+      Ask me about land records, property mutations, revenue matters, or tenancy issues.
     </p>
 
     {/* Suggested queries */}
@@ -52,8 +52,8 @@ const EmptyState = () => (
       ].map(({ emoji, label, cat }) => (
         <button
           key={label}
+          onClick={() => onAsk(label)}
           className="glass glass-hover rounded-xl p-3 text-left transition-all group"
-          style={{ cursor: 'default' }}
         >
           <div className="flex items-start gap-2">
             <span className="text-lg flex-shrink-0">{emoji}</span>
@@ -73,13 +73,19 @@ const EmptyState = () => (
 );
 
 const ChatInterface = ({ onAddKey, onSwitchKey, onNeedApiKey }) => {
-  const { activeSession, isLoading, error } = useChat();
+  const { activeSession, isLoading, error, sendMessage } = useChat();
+  const { activeKey } = useApiKey();
   const messagesEndRef = useRef(null);
   const messages = activeSession?.messages || [];
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isLoading]);
+
+  const handleAsk = (question) => {
+    if (!activeKey) { onNeedApiKey?.(); return; }
+    sendMessage(question, activeKey.key);
+  };
 
   const lastAiIndex = [...messages].reverse().findIndex(m => m.role === 'model');
   const lastAiGlobalIndex = lastAiIndex === -1 ? -1 : messages.length - 1 - lastAiIndex;
@@ -88,7 +94,7 @@ const ChatInterface = ({ onAddKey, onSwitchKey, onNeedApiKey }) => {
     <div className="flex flex-col h-full min-h-0">
       <div className="flex-1 overflow-y-auto py-4 space-y-1">
         {messages.length === 0 ? (
-          <EmptyState />
+          <EmptyState onAsk={handleAsk} />
         ) : (
           messages.map((msg, i) => (
             <MessageBubble
